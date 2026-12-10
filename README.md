@@ -1,36 +1,30 @@
-# 🎭 Playwright Automation Tests
-So I told my browser "do the testing yourself!" — and it actually did! 
-That's Playwright for you. Welcome to my automation testing journey! 🚀
+# Playwright Automation Tests
 
-## 🤔 What's happening here?
-Instead of manually clicking buttons like a tired intern,
-I wrote code that does it for me — across 3 browsers SIMULTANEOUSLY!
-Chromium, Firefox and WebKit all tested at once! 😎
+![Playwright Tests](https://github.com/NamitaWaghade/playwright-automation-tests/actions/workflows/playwright.yml/badge.svg)
 
-## 🛠️ Tech Stack
-- 🎭 Playwright — the magic wand
-- 🟨 JavaScript — the language
-- 🌐 Node.js — the engine running it all
-- 📊 HTML Reports — proof that it actually worked!
+End to end UI tests written in JavaScript with Playwright, running across Chromium, Firefox and WebKit.
 
-## ✅ Test Results
-6 tests. 3 browsers. 0 failures. 😤
+## Application under test
+[SauceDemo](https://www.saucedemo.com), a demo e-commerce site built for test automation practice.
 
-| Test File | Test Name | Status |
-|---|---|---|
-| login.spec.js | Check login page title | ✅ Pass |
-| login.spec.js | Check login button is visible | ✅ Pass |
+## What is tested
+Login page validation in `tests/login.spec.js`, including:
+* Login page title check
+* Visibility of the login button and other key UI elements
 
-## 🌐 Website Tested
-**SauceDemo** — A fake shop that exists purely so QA engineers
-can practice breaking things without getting fired! 🛒
+## Tech stack
+Playwright (@playwright/test), JavaScript, Node.js, GitHub Actions, HTML reports
 
-## 💡 What I learned
-- Browsers can test themselves (mind = blown 🤯)
-- JavaScript is actually fun when it's doing the clicking
-- 3 browsers tested in under 21 seconds — faster than making Maggi! 🍜
-- Reading green checkmarks is deeply satisfying ✅
+## Continuous integration
+Every push and pull request to main triggers a GitHub Actions workflow that installs dependencies and browsers, runs the full suite on all three browsers and uploads the HTML report as a build artifact.
 
-## 🚀 What's next?
-More tests! Login flows, error handling, and maybe 
-teaching the browser to fill forms better than I do! 😄
+## Run locally
+    npm ci
+    npx playwright install
+    npx playwright test
+    npx playwright show-report
+
+## Next steps
+* Add tests for successful login, locked out users and error messages
+* Cover the inventory, cart and checkout flows
+* Introduce the Page Object Model to keep tests maintainable
