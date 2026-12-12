@@ -8,9 +8,17 @@ End to end UI tests written in JavaScript with Playwright, running across Chromi
 [SauceDemo](https://www.saucedemo.com), a demo e-commerce site built for test automation practice.
 
 ## What is tested
-Login page validation in `tests/login.spec.js`, including:
-* Login page title check
-* Visibility of the login button and other key UI elements
+**Login (`tests/login.spec.js`)**
+* Login page title and login button visibility
+* Successful login with a valid user
+* Error messages for a wrong password, a locked out user and an empty username
+
+**Shopping cart (`tests/cart.spec.js`)**
+* Adding a product updates the cart badge
+* Removing a product clears the cart badge
+* An added product appears on the cart page
+
+9 tests, each run on Chromium, Firefox and WebKit (27 runs in total).
 
 ## Tech stack
 Playwright (@playwright/test), JavaScript, Node.js, GitHub Actions, HTML reports
@@ -25,6 +33,5 @@ Every push and pull request to main triggers a GitHub Actions workflow that inst
     npx playwright show-report
 
 ## Next steps
-* Add tests for successful login, locked out users and error messages
-* Cover the inventory, cart and checkout flows
+* Cover the checkout flow and product sorting
 * Introduce the Page Object Model to keep tests maintainable
